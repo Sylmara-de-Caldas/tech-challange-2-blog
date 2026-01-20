@@ -27,7 +27,7 @@ A aplicação utiliza o **Prisma** como ponte entre o código JavaScript e o ban
 ### Passo a Passo
 1. **Clonar o Repositório:**
    ```bash
-   git clone <url-do-seu-repositorio>
+   git clone <https://github.com/Sylmara-de-Caldas/tech-challange-2-blog.git>
    cd TechChallange2
 
 2. **Subir os Containers:**
@@ -70,3 +70,4 @@ A automação de integração contínua está configurada no diretório `.github
 
 ---
 Desenvolvido por **Sylmara** como entrega do Tech Challenge.
+
