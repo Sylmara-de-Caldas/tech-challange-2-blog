@@ -1,0 +1,32 @@
+services:
+  # Serviço do Banco de Dados
+  db:
+    image: postgres:16
+    container_name: blog_db
+    restart: always
+    environment:
+      POSTGRES_USER: user_admin
+      POSTGRES_PASSWORD: senha_segura_123
+      POSTGRES_DB: blog_educacional
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Serviço da  aplicação Node.js
+  app:
+    build: .
+    container_name: blog_api
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      PORT: 3000
+      DATABASE_URL: "postgresql://user_admin:senha_segura_123@db:5432/blog_educacional"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
